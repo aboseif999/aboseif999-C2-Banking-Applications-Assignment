@@ -48,7 +48,7 @@
                     {
                         if (choice == 1)
                         {
-                            Console.WriteLine("Check Balance");
+                            Console.WriteLine($"Balance: {balance} EGP");
                         }
                         else if (choice == 2)
                         {
