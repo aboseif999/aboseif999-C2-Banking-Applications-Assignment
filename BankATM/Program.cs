@@ -163,13 +163,29 @@
                         }
                         else
                         {
-                            Console.WriteLine("Thank you for using our ATM. Goodbye!");
-                            return;
+                         Console.WriteLine("===== SESSION SUMMARY =====");
+                         Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+                         Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+                         Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+                         Console.WriteLine($"Final balance   : {balance:N2} EGP");
+
+                          if (balance > openingBalance)
+                         {
+                           Console.WriteLine("Balance status  : Increased");
+                         }
+                         else if (balance < openingBalance)
+                         {
+                           Console.WriteLine("Balance status  : Decreased");
+                         }
+                         else
+                         {
+                         Console.WriteLine("Balance status  : Unchanged");
+                         }
                         }
                     }
                     else
                     {
-                        Console.WriteLine("Invalid choice. Please select a valid option.");
+                        Console.WriteLine("Invalid choice. Please select a valid option");
                     }
                 }
             }
