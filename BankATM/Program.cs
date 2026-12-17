@@ -9,15 +9,17 @@
             int attempts = 3;
             bool OK = false;
 
-
             decimal minimumWithdrawal = 100;
             decimal maximumWithdrawal = 5000;
             decimal dailyLimit = 10000;
             decimal balance = 15000;
             decimal totalWithdrawn = 0;
+
+            decimal maxDeposit = 20000;
+            decimal totalDeposited = 0;
+
             int notes200 = 20;
             int notes100 = 30;
-
 
             for (int i = 0; i < 3; i++)
             {
@@ -50,7 +52,7 @@
                         }
                         else if (choice == 2)
                         {
-                            Console.WriteLine("Amount to withdraw:");
+                            Console.Write("Amount to withdraw: ");
                             bool isValidAmount = decimal.TryParse(Console.ReadLine(), out decimal amount);
 
                             if (isValidAmount && amount > 0 && amount % 100 == 0)
@@ -73,26 +75,26 @@
                                 }
                                 else
                                 {
-                                   int requiredNotes200 = (int)(amount / 200);
-                                 if (requiredNotes200 > notes200)
-                                 {
-                                     requiredNotes200 = notes200;
-                                 }
+                                    int requiredNotes200 = (int)(amount / 200);
+                                    if (requiredNotes200 > notes200)
+                                    {
+                                        requiredNotes200 = notes200;
+                                    }
 
-                                 int requiredNotes100 = (int)((amount - requiredNotes200 * 200) / 100);
+                                    int requiredNotes100 = (int)((amount - requiredNotes200 * 200) / 100);
 
-                                if (requiredNotes100 > notes100)
-                               {
-                                 Console.WriteLine("The ATM cannot dispense this exact amount");
-                               }
-                               else
-                                {
-                                      notes200 -= requiredNotes200;
-                                      notes100 -= requiredNotes100;
-                                      balance -= amount;
-                                      totalWithdrawn += amount;
-                                 Console.WriteLine($"Take: {requiredNotes200} x 200, {requiredNotes100} x 100");
-                                 }
+                                    if (requiredNotes100 > notes100)
+                                    {
+                                        Console.WriteLine("The ATM cannot dispense this exact amount");
+                                    }
+                                    else
+                                    {
+                                        notes200 -= requiredNotes200;
+                                        notes100 -= requiredNotes100;
+                                        balance -= amount;
+                                        totalWithdrawn += amount;
+                                        Console.WriteLine($"Take: {requiredNotes200} x 200, {requiredNotes100} x 100");
+                                    }
                                 }
                             }
                             else
@@ -102,7 +104,62 @@
                         }
                         else if (choice == 3)
                         {
-                            Console.WriteLine("Deposit Cash");
+                            Console.Write("How many banknotes do you have: ");
+                            bool isValidCount = int.TryParse(Console.ReadLine(), out int noteCount);
+
+                            if (isValidCount && noteCount > 0)
+                            {
+                                decimal depositAmount = 0;
+                                int accepted200 = 0;
+                                int accepted100 = 0;
+
+                                for (int i = 0; i < noteCount; i++)
+                                {
+                                    Console.Write("Enter banknote value (100 or 200): ");
+                                    bool isValidNote = int.TryParse(Console.ReadLine(), out int noteValue);
+
+                                    if (isValidNote && (noteValue == 100 || noteValue == 200))
+                                    {
+                                        if (depositAmount + noteValue > maxDeposit)
+                                        {
+                                            Console.WriteLine($"Deposit limit of {maxDeposit} EGP reached");
+                                            break;
+                                        }
+
+                                        depositAmount += noteValue;
+
+                                        if (noteValue == 200)
+                                        {
+                                            accepted200++;
+                                        }
+                                        else
+                                        {
+                                            accepted100++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Invalid banknote value. Please enter either 100 or 200.");
+                                    }
+                                }
+
+                                if (depositAmount > 0)
+                                {
+                                    balance += depositAmount;
+                                    notes200 += accepted200;
+                                    notes100 += accepted100;
+                                    totalDeposited += depositAmount;
+                                    Console.WriteLine($"Deposit accepted: {depositAmount} EGP");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("No deposit was made");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid number of banknotes entered");
+                            }
                         }
                         else
                         {
