@@ -4,8 +4,7 @@
     {
         static void Main(string[] args)
         {
-            // 1.1
-
+            decimal openingBalance = 15000;
             int PIN = 1234;
             int attempts = 3;
             bool OK = false;
@@ -27,7 +26,37 @@
 
             if (OK)
             {
-                Console.WriteLine("Access granted");
+                while (true)
+                {
+                    Console.WriteLine("1. Check Balance   2. Withdraw Cash   3. Deposit Cash   4. Exit");
+                    Console.Write("Choose: ");
+                    bool isValidChoice = int.TryParse(Console.ReadLine(), out int choice);
+
+                    if (isValidChoice && choice >= 1 && choice <= 4)
+                    {
+                        if (choice == 1)
+                        {
+                            Console.WriteLine("Check Balance");
+                        }
+                        else if (choice == 2)
+                        {
+                            Console.WriteLine("Withdraw Cash");
+                        }
+                        else if (choice == 3)
+                        {
+                            Console.WriteLine("Deposit Cash");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Thank you for using our ATM. Goodbye!");
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid choice. Please select a valid option.");
+                    }
+                }
             }
             else
             {
