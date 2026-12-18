@@ -1,1 +1,162 @@
-﻿Console.WriteLine("Hello, World!");
+﻿namespace SmartLoanManagement
+{
+    class Program
+    {
+
+
+        static void Main(string[] args)
+        {
+            Console.Write("Application date (DD/MM/YYYY): ");
+            DateTime applicationDate = DateTime.ParseExact(Console.ReadLine(), "dd/MM/yyyy", null);
+
+            Console.Write("Full name: ");
+            string fullName = Console.ReadLine();
+
+            Console.Write("National ID: ");
+            string nationalId = Console.ReadLine();
+
+            Console.Write("Email: ");
+            string email = Console.ReadLine();
+
+            Console.Write("Date of birth (DD/MM/YYYY): ");
+            DateTime dateOfBirth = DateTime.ParseExact(Console.ReadLine(), "dd/MM/yyyy", null);
+
+            Console.Write("Employment start date (DD/MM/YYYY): ");
+            DateTime employmentStart = DateTime.ParseExact(Console.ReadLine(), "dd/MM/yyyy", null);
+
+            Console.Write("Monthly net income: ");
+            decimal income = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Monthly living expenses: ");
+            decimal expenses = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Existing monthly debt payments: ");
+            decimal existingDebt = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Requested amount: ");
+            decimal requestedAmount = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Duration in months: ");
+            int durationMonths = int.Parse(Console.ReadLine());
+
+            Console.Write("Annual interest rate: ");
+            decimal annualRate = decimal.Parse(Console.ReadLine());
+
+          //validation checks
+            if (nationalId.Length != 14)
+            {
+                Console.WriteLine("Error: National identification number must contain exactly 14 digits.");
+                return;
+            }
+
+            if (dateOfBirth > applicationDate)
+            {
+                Console.WriteLine("Error: Date of birth cannot be in the future.");
+                return;
+            }
+
+            if (employmentStart > applicationDate)
+            {
+                Console.WriteLine("Error: Employment start date cannot be in the future.");
+                return;
+            }
+
+            if (employmentStart < dateOfBirth)
+            {
+                Console.WriteLine("Error: Employment start date cannot be earlier than the date of birth.");
+                return;
+            }
+
+            if (income <= 0)
+            {
+                Console.WriteLine("Error: Monthly net income must be greater than zero.");
+                return;
+            }
+
+            if (expenses < 0)
+            {
+                Console.WriteLine("Error: Monthly living expenses cannot be negative.");
+                return;
+            }
+
+            if (existingDebt < 0)
+            {
+                Console.WriteLine("Error: Existing monthly debt payments cannot be negative.");
+                return;
+            }
+
+            if (requestedAmount <= 0)
+            {
+                Console.WriteLine("Error: Requested financing amount must be greater than zero.");
+                return;
+            }
+
+            if (durationMonths <= 0)
+            {
+                Console.WriteLine("Error: Financing duration must be greater than zero.");
+                return;
+            }
+
+            if (annualRate < 0)
+            {
+                Console.WriteLine("Error: Annual interest rate cannot be negative.");
+                return;
+            }
+
+        // Clean values for the report
+        
+        string cleanName = fullName.Trim();
+        string formattedName = "";
+        bool newWord = true;
+
+     for (int i = 0; i < cleanName.Length; i++)
+     {
+         char c = cleanName[i];
+
+         if (c == ' ')
+         {
+             formattedName += " ";
+             newWord = true;
+         }
+         else if (newWord)
+         {
+             formattedName += char.ToUpper(c);
+             newWord = false;
+         }
+         else
+         {
+             formattedName += char.ToLower(c);
+         }
+      }
+
+       string cleanEmail = email.Trim().ToLower();
+       int x = cleanEmail.IndexOf('@');
+       string provider = cleanEmail.Substring(x + 1);
+
+       string cleanNationalId = "**********"+nationalId.Substring(10);
+
+       string reference = "LN-" + applicationDate.ToString("yyyyMMdd") + "-" + nationalId.Substring(10);
+
+                int age = applicationDate.Year - dateOfBirth.Year;
+            if (applicationDate.Month < dateOfBirth.Month || (applicationDate.Month == dateOfBirth.Month && applicationDate.Day < dateOfBirth.Day))
+            {
+                age--;
+            }
+
+            int employmentMonths = (applicationDate.Year - employmentStart.Year) * 12 + (applicationDate.Month - employmentStart.Month);
+            if (applicationDate.Day < employmentStart.Day)
+            {
+                employmentMonths--;
+            }
+
+
+        }
+
+
+
+
+
+
+
+    }
+}
