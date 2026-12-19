@@ -150,6 +150,50 @@
             }
 
 
+        decimal monthlyRate = annualRate / 12 / 100;
+        decimal reducingInstallment;
+
+          if (monthlyRate == 0)
+          {
+                 reducingInstallment = requestedAmount / durationMonths;
+          }
+          else
+           {
+                decimal factor = (decimal)Math.Pow((double)(1 + monthlyRate), durationMonths);
+                reducingInstallment = requestedAmount * monthlyRate * factor / (factor - 1);
+            }
+
+        reducingInstallment = Math.Round(reducingInstallment, 2, MidpointRounding.AwayFromZero);
+        
+
+         decimal disposableBefore = income - expenses - existingDebt;
+         decimal currentRatio = existingDebt / income * 100;
+         decimal totalDebtAfter = existingDebt + reducingInstallment;
+         decimal updatedRatio = totalDebtAfter / income * 100;
+         decimal remainingIncome = income - expenses - totalDebtAfter;     
+
+        
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         }
 
 
