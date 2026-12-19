@@ -188,7 +188,81 @@
         Console.WriteLine("Installment Difference: " + installmentDifference);
 
 
-        
+        bool approved = true;
+
+        if (age < 21 || age > 60)
+     {
+         Console.WriteLine("Customer age must be between 21 and 60 years.");
+         approved = false;
+     }
+
+        if (income < 5000)
+    {
+         Console.WriteLine("Monthly net income must be at least 5,000.00 EGP.");
+         approved = false;
+    }
+
+        if (employmentMonths < 6)
+    {
+         Console.WriteLine("Employment duration must be at least 6 completed months.");
+         approved = false;
+    }
+
+        if (durationMonths < 6 || durationMonths > 60)
+    {
+        Console.WriteLine("Financing duration must be between 6 and 60 months.");
+        approved = false;
+    }
+
+        if (requestedAmount > 500000)
+    {
+        Console.WriteLine("Requested financing amount must not exceed 500,000.00 EGP.");
+        approved = false;
+    }
+
+        if (updatedRatio > 40)
+    {
+        Console.WriteLine("Updated debt-to-income ratio must not exceed 40.00%.");
+        approved = false;
+    }
+
+    if (remainingIncome < 2000)
+    {
+        Console.WriteLine("Remaining monthly income must be at least 2,000.00 EGP.");
+        approved = false;
+    }        
+
+
+    string riskLevel;
+
+    if (updatedRatio <= 20)
+    {
+        riskLevel = "Low Risk";
+    }
+    else if (updatedRatio <= 30)
+    {
+        riskLevel = "Medium Risk";
+    }
+    else if (updatedRatio <= 40)
+    {
+        riskLevel = "High Risk";
+    }
+    else
+    {
+        riskLevel = "Unacceptable Risk";
+    }
+
+
+    string decision;
+
+    if (approved)
+    {
+        decision = "APPROVED";
+    }
+    else
+    {
+        decision = "REJECTED";
+    }
 
 
 
