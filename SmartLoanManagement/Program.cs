@@ -174,6 +174,19 @@
 
         
 
+        decimal flatTotalInterest = requestedAmount * annualRate / 100 * durationMonths / 12;
+        decimal flatInstallment = (requestedAmount + flatTotalInterest) / durationMonths;
+        decimal flatTotalPayment = requestedAmount + flatTotalInterest;
+
+          flatInstallment = Math.Round(flatInstallment, 2, MidpointRounding.AwayFromZero);
+
+
+        decimal installmentDifference = Math.Round( Math.Abs(flatInstallment - reducingInstallment),2, MidpointRounding.AwayFromZero);
+
+        Console.WriteLine("Flat Monthly Installment: " + flatInstallment);
+        Console.WriteLine("Reducing Monthly Installment: " + reducingInstallment);
+        Console.WriteLine("Installment Difference: " + installmentDifference);
+
 
         
 
