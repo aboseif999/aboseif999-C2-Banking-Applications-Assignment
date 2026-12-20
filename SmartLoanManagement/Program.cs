@@ -265,6 +265,48 @@
         decision = "REJECTED";
     }
 
+    // 2.6 final financing report
+        Console.WriteLine("\n==============================================================================================");
+        Console.WriteLine("SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+        Console.WriteLine("==============================================================================================");
+        Console.WriteLine("Customer Reference             : " + reference);
+        Console.WriteLine("Application Date               : " + applicationDate.ToString("dd/MM/yyyy"));
+        Console.WriteLine("----------------------------------------------------------------------------------------------");
+        Console.WriteLine("CUSTOMER PROFILE");
+        Console.WriteLine("Full Name                      : " + formattedName);
+        Console.WriteLine("National ID                    : " + cleanNationalId);
+        Console.WriteLine("Email                          : " + cleanEmail);
+        Console.WriteLine("Email Provider                 : " + provider);
+        Console.WriteLine("Date of Birth                  : " + dateOfBirth.ToString("dd/MM/yyyy"));
+        Console.WriteLine("Age                            : " + age + " years");
+        Console.WriteLine("Employment Start Date          : " + employmentStart.ToString("dd/MM/yyyy"));
+        Console.WriteLine("Employment Duration            : " + employmentMonths + " months");
+        Console.WriteLine("----------------------------------------------------------------------------------------------");
+        Console.WriteLine("REQUESTED FINANCING");
+        Console.WriteLine("Financing Amount               : " + requestedAmount.ToString("N2") + " EGP");
+        Console.WriteLine("Financing Duration             : " + durationMonths + " months");
+        Console.WriteLine("Annual Interest Rate           : " + annualRate.ToString("F2") + "%");
+        Console.WriteLine("----------------------------------------------------------------------------------------------");
+        Console.WriteLine("FINANCIAL POSITION");
+        Console.WriteLine("Monthly Net Income             : " + income.ToString("N2") + " EGP");
+        Console.WriteLine("Monthly Living Expenses        : " + expenses.ToString("N2") + " EGP");
+        Console.WriteLine("Existing Monthly Debt Payments : " + existingDebt.ToString("N2") + " EGP");
+        Console.WriteLine("Disposable Income Before Fin.  : " + disposableBefore.ToString("N2") + " EGP");
+        Console.WriteLine("Current Debt-to-Income Ratio   : " + currentRatio.ToString("F2") + "%");
+        Console.WriteLine("Total Monthly Debt After Fin.  : " + totalDebtAfter.ToString("N2") + " EGP");
+        Console.WriteLine("Updated Debt-to-Income Ratio   : " + updatedRatio.ToString("F2") + "%");
+        Console.WriteLine("Remaining Monthly Income       : " + remainingIncome.ToString("N2") + " EGP");
+        Console.WriteLine("----------------------------------------------------------------------------------------------");
+        Console.WriteLine("RISK AND ELIGIBILITY");
+        Console.WriteLine("Risk Classification            : " + riskLevel);
+        Console.WriteLine("Application Decision           : " + decision);
+
+        
+if (decision == "APPROVED")
+{
+    Console.WriteLine("First Payment Date             : " + applicationDate.AddMonths(1).ToString("dd/MM/yyyy"));
+    Console.WriteLine("Final Payment Date             : " + applicationDate.AddMonths(durationMonths).ToString("dd/MM/yyyy"));
+}
   
         decimal openingBalance = requestedAmount;
         decimal reducingTotalInterest = 0;
