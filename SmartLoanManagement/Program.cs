@@ -175,17 +175,18 @@
         
 
         decimal flatTotalInterest = requestedAmount * annualRate / 100 * durationMonths / 12;
+
+    flatTotalInterest = Math.Round(flatTotalInterest, 2, MidpointRounding.AwayFromZero);
+
         decimal flatInstallment = (requestedAmount + flatTotalInterest) / durationMonths;
+
+    flatInstallment = Math.Round(flatInstallment, 2, MidpointRounding.AwayFromZero);
+
         decimal flatTotalPayment = requestedAmount + flatTotalInterest;
 
-          flatInstallment = Math.Round(flatInstallment, 2, MidpointRounding.AwayFromZero);
-
+    flatTotalPayment = Math.Round(flatTotalPayment, 2, MidpointRounding.AwayFromZero);
 
         decimal installmentDifference = Math.Round( Math.Abs(flatInstallment - reducingInstallment),2, MidpointRounding.AwayFromZero);
-
-        Console.WriteLine("Flat Monthly Installment: " + flatInstallment);
-        Console.WriteLine("Reducing Monthly Installment: " + reducingInstallment);
-        Console.WriteLine("Installment Difference: " + installmentDifference);
 
 
         bool approved = true;
@@ -264,11 +265,89 @@
         decision = "REJECTED";
     }
 
+  
+        decimal openingBalance = requestedAmount;
+        decimal reducingTotalInterest = 0;
 
+      if (decision == "APPROVED")
+   {
+    Console.WriteLine("\n===== REPAYMENT SCHEDULE =====");
+    Console.WriteLine("Month\tDue Date\tOpening Balance\tPayment\tInterest\tPrincipal\tClosing Balance");
+   }
 
+    for (int month = 1; month <= durationMonths; month++)
+{
+    decimal interest = Math.Round(openingBalance * monthlyRate, 2, MidpointRounding.AwayFromZero);
 
+    reducingTotalInterest += interest;
 
+    decimal payment = reducingInstallment;
+    decimal principal = payment - interest;
 
+    if (month == durationMonths)
+    {
+        payment = openingBalance + interest;
+        payment = Math.Round(payment, 2, MidpointRounding.AwayFromZero);
+        principal = openingBalance;
+    }
+
+    decimal closingBalance = openingBalance - principal;
+
+    closingBalance = Math.Round( closingBalance, 2, MidpointRounding.AwayFromZero);
+
+    DateTime currentDueDate = applicationDate.AddMonths(month);
+
+    if (decision == "APPROVED")
+    {
+        Console.WriteLine(
+            month + "\t" +
+            currentDueDate.ToString("dd/MM/yyyy") + "\t" +
+            openingBalance.ToString("F2") + "\t\t" +
+            payment.ToString("F2") + "\t" +
+            interest.ToString("F2") + "\t" +
+            principal.ToString("F2") + "\t" +
+            closingBalance.ToString("F2"));
+    }
+
+    openingBalance = closingBalance;
+}
+decimal reducingTotalPayment = requestedAmount + reducingTotalInterest;
+
+reducingTotalPayment = Math.Round(reducingTotalPayment, 2, MidpointRounding.AwayFromZero);
+decimal interestDifference = Math.Round(Math.Abs(flatTotalInterest - reducingTotalInterest),2, MidpointRounding.AwayFromZero);
+
+decimal paymentDifference = Math.Round(Math.Abs(flatTotalPayment - reducingTotalPayment),2, MidpointRounding.AwayFromZero);
+
+string cheaperPlan;
+
+if (flatTotalPayment < reducingTotalPayment)
+{
+    cheaperPlan = "Flat Interest Plan";
+}
+else if (reducingTotalPayment < flatTotalPayment)
+{
+    cheaperPlan = "Reducing Balance Plan";
+}
+else
+{
+    cheaperPlan = "Both plans cost the same";
+}
+
+Console.WriteLine("\n===== LOAN PLANS COMPARISON =====");
+
+Console.WriteLine("Flat Monthly Installment: " + flatInstallment.ToString("F2"));
+Console.WriteLine("Reducing Monthly Installment: " + reducingInstallment.ToString("F2"));
+Console.WriteLine("Installment Difference: " + installmentDifference.ToString("F2"));
+
+Console.WriteLine("Flat Total Interest: " + flatTotalInterest.ToString("F2"));
+Console.WriteLine("Reducing Total Interest: " + reducingTotalInterest.ToString("F2"));
+Console.WriteLine("Interest Difference: " + interestDifference.ToString("F2"));
+
+Console.WriteLine("Flat Total Payment: " + flatTotalPayment.ToString("F2"));
+Console.WriteLine("Reducing Total Payment: " + reducingTotalPayment.ToString("F2"));
+Console.WriteLine("Payment Difference: " + paymentDifference.ToString("F2"));
+
+Console.WriteLine("Cheaper Plan: " + cheaperPlan);
 
 
 
